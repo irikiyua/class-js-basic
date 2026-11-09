@@ -1,5 +1,5 @@
 const MAX_HP = 100;
-const DAMAGE = 25;
+const DAMAGE = 30;
 let currentHp = MAX_HP;
 const BEFORE_IMG = 'https://picsum.photos/id/1025/400/250';
 const AFTER_IMG = 'https://picsum.photos/id/1062/400/250';
@@ -18,7 +18,13 @@ attackBtn.addEventListener('click', () => {
     hpDisplay.textContent = `HP: ${currentHp} / 100`
 
 
-    if (currentHp === 0) {
+    // ダメージ数が１００で割り切れなくてもマイナスにならないようにする
+    if (currentHp < 0) {
+        currentHp = 0;
+    }
+
+
+    if (currentHp <= 0) {
         battleMessage.textContent = 'モンスターをたおした！ゲームクリア！'
         enemyImg.setAttribute('src', AFTER_IMG);
         enemyImg.setAttribute('alt', '倒れたモンスター');
@@ -31,6 +37,7 @@ attackBtn.addEventListener('click', () => {
         battleMessage.textContent = '効果的なダメージを与えた！'
         hpDisplay.style.color = '#333';
     }
+
 
 })
 
