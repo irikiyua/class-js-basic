@@ -122,14 +122,34 @@ const ticketCount = document.getElementById('ticket-count');
 const ticketPlus = document.getElementById('ticket-plus');
 const ticketTotal = document.getElementById('ticket-total');
 
+const priceArray = [1800, 1500, 1000];
+
 const offPrice = (price) => {
     const calc = Math.floor(price - (price * (20 / 100)))
     return calc;
 }
 
-for (let i = 0; i < ticketTypeBtns.length; i++) {
-    ticketTypeBtns[i].addEventListener('click', () => {
+let lateShow = false
 
+for (let i = 0; i < ticketTypeBtns.length; i++) {
+
+
+    ticketTypeBtns[i].addEventListener('click', () => {
+        ticketTotal.textContent = `合計：${priceArray[i]}円`;
+        ticketTypeBtns[i].classList.add('is-active')
     })
 
+    for (let j = 0; j < ticketTypeBtns.length; j++) {
+        ticketTypeBtns[j].classList.remove('is-active')
+    }
+
 }
+
+
+lateShowBtn.addEventListener('click', () => {
+    if (lateShow === false) {
+        lateShow = true;
+    } else {
+
+    }
+})
